@@ -14,7 +14,7 @@ apt_install() {
   sudo apt-get install -y -qq --no-install-recommends "$@" >/dev/null
 }
 has_candidate() {
-  apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ { found=1; exit ($2 == "(none)" || $2 == "") } END { exit !found }'
+  LC_ALL=C apt-cache policy "$1" 2>/dev/null | awk '/^[[:space:]]*Candidate:/ { ok = ($2 != "(none)" && $2 != "") } END { exit !ok }'
 }
 
 case "$PROFILE" in
